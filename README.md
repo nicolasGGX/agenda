@@ -1,2 +1,2 @@
 # Agenda : application de gestion d'agenda personnel
-test
+Application de suivi d'agenda, projet de formation
