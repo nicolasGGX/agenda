@@ -1,5 +1,6 @@
-from agenda import trier_par_dates
 from datetime import datetime
+import pytest
+from agenda import trier_par_dates, se_chevauchent
 from evenement import Evenement
 
 
@@ -8,3 +9,19 @@ def test_trier_par_dates():
     b = Evenement("Cours", datetime(2026, 12, 14, 14), datetime(2026, 12, 14, 16))
     c = Evenement("TP", datetime(2026, 12, 14, 16), datetime(2026, 12, 14, 18))
     assert trier_par_dates([c, a, b]) == [b, c, a]
+
+
+def ev(h_debut, h_fin):
+    return Evenement("event", datetime(2026, 12, 14, h_debut), datetime(2026, 12, 14, h_fin))
+
+
+@pytest.mark.parametrize("a, b, attendu", [
+    (ev(1, 2), ev(3, 4), False),
+    (ev(1, 3), ev(2, 4), True),
+    (ev(1, 4), ev(2, 3), True),
+    (ev(1, 2), ev(2, 3), False),
+    (ev(1, 2), ev(1, 2), True)
+])
+def test_se_chevauchent(a, b, attendu):
+    assert se_chevauchent(a, b) == attendu
+    assert se_chevauchent(b, a) == attendu
