@@ -8,3 +8,11 @@ def trier_par_dates(evenements):
 
 def se_chevauchent(a, b):
     return not(a.fin <= b.debut or b.fin <= a.debut)
+
+
+def trouver_conflits(evenements, nouvel):
+    conflits = []
+    for evenement in evenements:
+        if se_chevauchent(evenement, nouvel):
+            conflits.append(evenement)
+    return conflits

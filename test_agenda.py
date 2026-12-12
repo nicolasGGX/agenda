@@ -1,6 +1,6 @@
 from datetime import datetime
 import pytest
-from agenda import trier_par_dates, se_chevauchent
+from agenda import trier_par_dates, se_chevauchent, trouver_conflits
 from evenement import Evenement
 
 
@@ -25,3 +25,13 @@ def ev(h_debut, h_fin):
 def test_se_chevauchent(a, b, attendu):
     assert se_chevauchent(a, b) == attendu
     assert se_chevauchent(b, a) == attendu
+
+
+@pytest.mark.parametrize("evenement, nouvel, attendu", [
+    ([], ev(3, 4), []),
+    ([ev(1, 2), ev(3, 4), ev(5,6)], ev(7, 8), []),
+    ([ev(1, 2), ev(3, 4), ev(5,6)], ev(5, 8), [ev(5,6)]),
+    ([ev(1, 2), ev(3, 4), ev(5,6)], ev(3, 8), [ev(3, 4), ev(5,6)])
+])
+def test_trouver_conflits(evenement, nouvel, attendu):
+    assert trouver_conflits(evenement, nouvel) == attendu
