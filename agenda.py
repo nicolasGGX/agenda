@@ -1,5 +1,5 @@
 def sort_by_date(events):
-    return sorted(events, key = lambda event: event.start)
+    return sorted(events, key=lambda event: event.start)
 
 
 def overlaps(a, b):
