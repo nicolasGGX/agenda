@@ -11,8 +11,8 @@ def overlaps(a, b):
 
 
 def find_conflicts(events, new_event):
-    conflicts = []
-    for event in events:
-        if overlaps(event, new_event):
-            conflicts.append(event)
-    return conflicts
+    return [event for event in events if overlaps(event, new_event)]
+
+
+def events_on_day(events, day):
+    return [event for event in events if event.start.date() == day]
