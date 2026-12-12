@@ -1,18 +1,18 @@
-def debut(event):
-    return event.debut
+def get_start(event):
+    return event.start
 
 
-def trier_par_dates(evenements):
-    return sorted(evenements, key=debut)
+def sort_by_date(events):
+    return sorted(events, key=get_start)
 
 
-def se_chevauchent(a, b):
-    return not(a.fin <= b.debut or b.fin <= a.debut)
+def overlaps(a, b):
+    return not (a.end <= b.start or b.end <= a.start)
 
 
-def trouver_conflits(evenements, nouvel):
-    conflits = []
-    for evenement in evenements:
-        if se_chevauchent(evenement, nouvel):
-            conflits.append(evenement)
-    return conflits
+def find_conflicts(events, new_event):
+    conflicts = []
+    for event in events:
+        if overlaps(event, new_event):
+            conflicts.append(event)
+    return conflicts

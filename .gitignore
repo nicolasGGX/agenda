@@ -3,5 +3,5 @@ __pycache__/
 *.pyc
 #Secrets
 .env
-#Environnement virtuel
+# Virtual environment
 .venv/

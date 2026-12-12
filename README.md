@@ -1,2 +1,2 @@
-# Agenda : application de gestion d'agenda personnel
-Application de suivi d'agenda, projet de formation
+# Agenda: personal calendar app
+Calendar and schedule tracking app, built as a learning project.

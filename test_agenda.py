@@ -1,37 +1,37 @@
 from datetime import datetime
 import pytest
-from agenda import trier_par_dates, se_chevauchent, trouver_conflits
-from evenement import Evenement
+from agenda import sort_by_date, overlaps, find_conflicts
+from event import Event
 
 
-def test_trier_par_dates():
-    a = Evenement("TD", datetime(2026, 12, 15, 8), datetime(2026, 12, 15, 10))
-    b = Evenement("Cours", datetime(2026, 12, 14, 14), datetime(2026, 12, 14, 16))
-    c = Evenement("TP", datetime(2026, 12, 14, 16), datetime(2026, 12, 14, 18))
-    assert trier_par_dates([c, a, b]) == [b, c, a]
+def test_sort_by_date():
+    a = Event("Tutorial", datetime(2026, 12, 15, 8), datetime(2026, 12, 15, 10))
+    b = Event("Lecture", datetime(2026, 12, 14, 14), datetime(2026, 12, 14, 16))
+    c = Event("Lab", datetime(2026, 12, 14, 16), datetime(2026, 12, 14, 18))
+    assert sort_by_date([c, a, b]) == [b, c, a]
 
 
-def ev(h_debut, h_fin):
-    return Evenement("event", datetime(2026, 12, 14, h_debut), datetime(2026, 12, 14, h_fin))
+def ev(start_hour, end_hour):
+    return Event("event", datetime(2026, 12, 14, start_hour), datetime(2026, 12, 14, end_hour))
 
 
-@pytest.mark.parametrize("a, b, attendu", [
+@pytest.mark.parametrize("a, b, expected", [
     (ev(1, 2), ev(3, 4), False),
     (ev(1, 3), ev(2, 4), True),
     (ev(1, 4), ev(2, 3), True),
     (ev(1, 2), ev(2, 3), False),
-    (ev(1, 2), ev(1, 2), True)
+    (ev(1, 2), ev(1, 2), True),
 ])
-def test_se_chevauchent(a, b, attendu):
-    assert se_chevauchent(a, b) == attendu
-    assert se_chevauchent(b, a) == attendu
+def test_overlaps(a, b, expected):
+    assert overlaps(a, b) == expected
+    assert overlaps(b, a) == expected
 
 
-@pytest.mark.parametrize("evenement, nouvel, attendu", [
+@pytest.mark.parametrize("events, new_event, expected", [
     ([], ev(3, 4), []),
-    ([ev(1, 2), ev(3, 4), ev(5,6)], ev(7, 8), []),
-    ([ev(1, 2), ev(3, 4), ev(5,6)], ev(5, 8), [ev(5,6)]),
-    ([ev(1, 2), ev(3, 4), ev(5,6)], ev(3, 8), [ev(3, 4), ev(5,6)])
+    ([ev(1, 2), ev(3, 4), ev(5, 6)], ev(7, 8), []),
+    ([ev(1, 2), ev(3, 4), ev(5, 6)], ev(5, 8), [ev(5, 6)]),
+    ([ev(1, 2), ev(3, 4), ev(5, 6)], ev(3, 8), [ev(3, 4), ev(5, 6)]),
 ])
-def test_trouver_conflits(evenement, nouvel, attendu):
-    assert trouver_conflits(evenement, nouvel) == attendu
+def test_find_conflicts(events, new_event, expected):
+    assert find_conflicts(events, new_event) == expected
