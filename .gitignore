@@ -5,3 +5,5 @@ __pycache__/
 .env
 # Virtual environment
 .venv/
+# Local data
+agenda.json
