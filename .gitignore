@@ -7,3 +7,4 @@ __pycache__/
 .venv/
 # Local data
 agenda.json
+agenda.db
