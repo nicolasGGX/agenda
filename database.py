@@ -12,7 +12,7 @@ def add_event(connection, event):
 
 def load_events(connection):
     cursor = connection.execute(
-        "SELECT name, start, end, location, description FROM events ORDER BY start"
+        "SELECT name, start, end, location, description, id FROM events ORDER BY start"
     )
 
     rows = cursor.fetchall()
@@ -21,6 +21,7 @@ def load_events(connection):
                     start=datetime.fromisoformat(start),
                     end=datetime.fromisoformat(end),
                     location=location,
-                    description=description
+                    description=description,
+                    id=id
                 )
-                for name, start, end, location, description in rows]
+                for name, start, end, location, description, id in rows]

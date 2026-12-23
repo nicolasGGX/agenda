@@ -14,6 +14,7 @@ class Event:
     end: datetime
     location: str = ""
     description: str = ""
+    id: int | None = None
 
     def __post_init__(self):
         validate_time_range(self.start, self.end)

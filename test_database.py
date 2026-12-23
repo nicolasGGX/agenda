@@ -22,7 +22,7 @@ def test_load_events_empty(connection):
 def test_add_then_load(connection):
     event = Event("Test", datetime(2026, 12, 22, 9), datetime(2026, 12, 22, 11), "B12", "Important")
 
-    add_event(connection, event)
+    event.id = add_event(connection, event)
 
     assert load_events(connection) == [event]
 
@@ -31,15 +31,15 @@ def test_load_events_sorted_by_start(connection):
     early = Event("A", datetime(2026, 12, 22, 9), datetime(2026, 12, 22, 11), "B12-A", "Important-A")
     late = Event("B", datetime(2026, 12, 22, 14), datetime(2026, 12, 22, 16), "B12-B", "Important-B")
 
-    add_event(connection, b)
-    add_event(connection, a)
+    late.id = add_event(connection, late)
+    early.id = add_event(connection, early)
 
-    assert load_events(connection) == [a, b]
+    assert load_events(connection) == [early, late]
 
 
 def test_add_event_with_sql_in_name(connection):
     event = Event("x' or '1'='1", datetime(2026, 12, 22, 9), datetime(2026, 12, 22, 11), "B12", "Important")
 
-    add_event(connection, event)
+    event.id = add_event(connection, event)
 
     assert load_events(connection) == [event]
