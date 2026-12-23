@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 
 from event import Event
-from database import add_event, load_events, delete_event
+from database import add_event, load_events, delete_event, update_event
 
 @pytest.fixture
 def connection():
@@ -54,3 +54,16 @@ def test_delete_event(connection):
 
     delete_event(connection, first.id)    
     assert load_events(connection) == [second]
+
+
+def test_update_event(connection):
+    first = Event("A", datetime(2026, 12, 22, 9), datetime(2026, 12, 22, 11), "B12-A", "Important-A")
+    second = Event("B", datetime(2026, 12, 22, 14), datetime(2026, 12, 22, 16), "B12-B", "Important-B")
+
+    first.id = add_event(connection, first)
+    second.id = add_event(connection, second)
+
+    first.name = "C"
+    first.location = "B12-C"
+    update_event(connection, first)
+    assert load_events(connection) == [first, second]

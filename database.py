@@ -30,3 +30,9 @@ def load_events(connection):
 def delete_event(connection, event_id):
     connection.execute("DELETE FROM events WHERE id = ?", (event_id,))
     connection.commit()
+
+
+def update_event(connection, event):
+    connection.execute("UPDATE events SET (name, start, end, location, description) = (?, ?, ?, ?, ?) WHERE id = ?",
+                       (event.name, event.start.isoformat(), event.end.isoformat(), event.location, event.description, event.id))
+    connection.commit
