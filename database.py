@@ -22,6 +22,11 @@ def load_events(connection):
                     end=datetime.fromisoformat(end),
                     location=location,
                     description=description,
-                    id=id
+                    id=event_id
                 )
-                for name, start, end, location, description, id in rows]
+                for name, start, end, location, description, event_id in rows]
+
+
+def delete_event(connection, event_id):
+    connection.execute("DELETE FROM events WHERE id = ?", (event_id,))
+    connection.commit()
