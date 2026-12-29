@@ -1,6 +1,11 @@
 from datetime import datetime
 from event import Event
 
+
+class EventNotFoundError(Exception):
+    pass
+
+
 def add_event(connection, event):
     cursor = connection.execute(
         "INSERT INTO events (name, start, end, location, description) VALUES (?, ?, ?, ?, ?)",
@@ -27,12 +32,17 @@ def load_events(connection):
                 for name, start, end, location, description, event_id in rows]
 
 
-def delete_event(connection, event_id):
-    connection.execute("DELETE FROM events WHERE id = ?", (event_id,))
+def delete_event(connection, event_id):    
+    cursor = connection.execute("DELETE FROM events WHERE id = ?", (event_id,))
     connection.commit()
+    if cursor.rowcount == 0:
+        raise EventNotFoundError(f"No event with id {event_id}")
 
 
 def update_event(connection, event):
-    connection.execute("UPDATE events SET (name, start, end, location, description) = (?, ?, ?, ?, ?) WHERE id = ?",
+    cursor = connection.execute("UPDATE events SET (name, start, end, location, description) = (?, ?, ?, ?, ?) WHERE id = ?",
                        (event.name, event.start.isoformat(), event.end.isoformat(), event.location, event.description, event.id))
-    connection.commit
+    connection.commit()
+    if cursor.rowcount == 0:
+        raise EventNotFoundError(f"No event with id {event.id}")
+    

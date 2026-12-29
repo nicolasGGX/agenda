@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 
 from event import Event
-from database import add_event, load_events, delete_event, update_event
+from database import add_event, load_events, delete_event, update_event, EventNotFoundError
 
 @pytest.fixture
 def connection():
@@ -67,3 +67,25 @@ def test_update_event(connection):
     first.location = "B12-C"
     update_event(connection, first)
     assert load_events(connection) == [first, second]
+
+
+def test_delete_unknown_event(connection):
+    first = Event("A", datetime(2026, 12, 22, 9), datetime(2026, 12, 22, 11), "B12-A", "Important-A")
+    first.id = add_event(connection, first)
+
+    with pytest.raises(EventNotFoundError):
+        delete_event(connection, 999)
+
+    assert load_events(connection) == [first]
+
+
+def test_update_unknown_event(connection):
+    first = Event("A", datetime(2026, 12, 22, 9), datetime(2026, 12, 22, 11), "B12-A", "Important-A")
+    second = Event("B", datetime(2026, 12, 22, 14), datetime(2026, 12, 22, 16), "B12-B", "Important-B")
+
+    first.id = add_event(connection, first)
+
+    with pytest.raises(EventNotFoundError):
+        update_event(connection, second)
+
+    assert load_events(connection) == [first]
